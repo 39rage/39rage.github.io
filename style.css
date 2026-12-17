@@ -212,16 +212,6 @@ a {
   gap: 12px;
 }
 
-.sns-pill {
-  padding: 8px 18px;
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--text-main);
-  font-size: 0.8rem;
-  font-weight: 700;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-}
-
 /* ==========================================================================
    ページ切り替えアニメーション
    ========================================================================== */
@@ -256,6 +246,60 @@ a {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ==========================================================================
+   統一ボタンシステム（SNSボタン・TOPボタン・リンクボタンすべて共通！）
+   ========================================================================== */
+.sns-icon-btn,
+.sns-pill,
+.pill-btn {
+  background: #ffffff;
+  color: var(--text-main) !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.38);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sns-icon-btn:hover,
+.sns-pill:hover,
+.pill-btn:hover {
+  background-color: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #ffffff !important;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
+}
+
+.sns-icon-btn {
+  width: 46px;
+  height: 46px;
+}
+
+.sns-icon-btn svg {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+
+.sns-pill {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pill-btn {
+  height: 46px;
+  min-width: 168px;
+  padding: 0 26px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
 }
 
 /* ==========================================================================
@@ -307,31 +351,6 @@ a {
 .sns-links {
   display: flex;
   gap: 16px;
-}
-
-.sns-icon-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #ffffff;
-  color: var(--text-main);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
-  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
-}
-
-.sns-icon-btn svg {
-  width: 19px;
-  height: 19px;
-  fill: currentColor;
-}
-
-.sns-icon-btn:hover {
-  transform: translateY(-3px);
-  background-color: var(--accent-blue);
-  color: #ffffff;
 }
 
 .profile-image-side {
@@ -411,77 +430,6 @@ a {
 
 .content-card > .section-title:first-of-type {
   margin-top: 6px;
-}
-
-/* アニメーション付きピルボタン（EST SQUARE風・水色Ver） */
-.pill-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 170px;
-  height: 46px;
-  padding: 0 28px;
-  border-radius: 999px;
-  background: var(--accent-blue);
-  color: #ffffff !important;
-  font-weight: 700;
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
-  position: relative;
-  overflow: hidden;
-  border: 1.5px solid var(--accent-blue);
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
-  transition: all 0.3s ease;
-}
-
-.pill-btn span {
-  transition: transform 0.3s ease;
-}
-
-.pill-btn::after {
-  content: ">";
-  position: absolute;
-  right: 18px;
-  opacity: 0;
-  transform: translateX(8px);
-  transition: all 0.3s ease;
-}
-
-.pill-btn:hover {
-  background: var(--accent-blue-hover);
-  border-color: var(--accent-blue-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
-}
-
-.pill-btn:hover span {
-  transform: translateX(-8px);
-}
-
-.pill-btn:hover::after {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.pill-btn.outline {
-  background: #ffffff;
-  color: var(--text-main) !important;
-  border: 1.5px solid rgba(15, 23, 42, 0.16);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-}
-
-.pill-btn.outline::after {
-  display: none;
-}
-
-.pill-btn.outline:hover {
-  background: var(--bg-sky-light);
-  border-color: var(--accent-sky);
-  transform: translateY(-2px);
-}
-
-.pill-btn.outline:hover span {
-  transform: none;
 }
 
 .btn-group {
@@ -752,7 +700,7 @@ a {
 }
 
 /* ==========================================================================
-   動画モーダル（EST SQUARE風ポップアップ）
+   動画モーダル
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
