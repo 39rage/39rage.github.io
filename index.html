@@ -1,143 +1,129 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- ★ブラウザのタブ名を「39rage」のみに変更しました -->
-    <title>39rage</title>
-    <!-- ファビコン設定（クラゲの画像を指定） -->
-    <link rel="icon" href="https://64.media.tumblr.com/3798e5568544434743b7bc635c4b539a/tumblr_pd6q45nJAl1xci1k0o1_1280.png" type="image/png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            margin: 0; padding: 0;
-            background-color: #e0f2fe; color: #0f172a;
-            font-family: 'Inter', 'Noto Sans JP', sans-serif;
-            min-height: 100vh; display: flex; flex-direction: column;
-        }
-
-        /* 共通ヘッダー */
-        header {
-            width: 100%; max-width: 1400px;
-            margin: 0 auto; padding: 30px 40px;
-            box-sizing: border-box;
-            display: flex; justify-content: space-between; align-items: center;
-            z-index: 100; position: relative;
-        }
-
-        .header-logo {
-            color: #0f172a; text-decoration: none;
-            font-size: 1.6rem; font-weight: 700;
-            letter-spacing: 0.05em; transition: opacity 0.2s;
-        }
-        .header-logo:hover { opacity: 0.7; }
-
-        .nav-links { display: flex; gap: 30px; }
-        .nav-btn {
-            color: #0f172a; text-decoration: none; font-weight: 700;
-            font-size: 0.95rem; letter-spacing: 0.1em;
-            position: relative; padding-bottom: 4px;
-        }
-        .nav-btn::after {
-            content: ''; position: absolute; width: 100%; transform: scaleX(0);
-            height: 2px; bottom: 0; left: 0; background-color: #0f172a;
-            transform-origin: bottom right; transition: transform 0.25s ease-out;
-        }
-        .nav-btn:hover::after { transform: scaleX(1); transform-origin: bottom left; }
-
-        .menu-toggle {
-            display: none; flex-direction: column; gap: 6px;
-            background: none; border: none; cursor: pointer; padding: 0;
-        }
-        .menu-toggle span {
-            display: block; width: 25px; height: 3px; background-color: #0f172a;
-            transition: all 0.3s ease;
-        }
-
-        /* メインレイアウト */
-        .main-layout { flex: 1; display: flex; width: 100%; align-items: center; justify-content: space-between; box-sizing: border-box; }
-        
-        /* 左側（テキスト）：全体の40%の幅に設定 */
-        .profile-text-side { flex: 4; padding: 0 5% 60px 8%; text-align: left; box-sizing: border-box; }
-        .profile-text-side h1 { font-size: 3.5rem; letter-spacing: 0.05em; margin: 0 0 15px 0; font-weight: 700; }
-        .profile-text-side .description { color: #475569; font-size: 1.05rem; margin: 0 0 40px 0; letter-spacing: 0.05em; font-weight: 500; line-height: 1.8; }
-        
-        .sns-links { display: flex; gap: 25px; }
-        .sns-link { color: #0f172a; text-decoration: none; font-size: 1.8rem; font-weight: 400; transition: opacity 0.2s; line-height: 1; }
-        .sns-link:hover { opacity: 0.6; }
-
-        /* 右側（画像枠）：全体の60%の幅に拡張 */
-        .profile-image-side { flex: 6; height: 80vh; display: flex; justify-content: flex-end; }
-        
-        .profile-img { 
-            width: 100%; height: 100%; 
-            border-radius: 0; border: none; 
-            object-fit: cover; 
-            box-shadow: -10px 0 30px rgba(15, 23, 42, 0.05); 
-        }
-
-        /* 中央揃えフッター */
-        footer { 
-            padding: 30px 40px; text-align: center; 
-            font-size: 0.75rem; color: #64748b; letter-spacing: 0.1em; 
-        }
-
-        @media (max-width: 768px) {
-            header { padding: 25px 20px; }
-            .menu-toggle { display: flex; }
-            
-            .nav-links {
-                display: none;
-                flex-direction: column; gap: 20px; position: absolute;
-                top: 80px; left: 0; width: 100%; background-color: #e0f2fe;
-                padding: 20px 0; text-align: center; box-shadow: 0 10px 15px rgba(0,0,0,0.05);
-            }
-            .nav-links.active { display: flex; }
-
-            .main-layout { flex-direction: column-reverse; }
-            .profile-text-side { text-align: center; padding: 40px 20px; }
-            .profile-text-side h1 { font-size: 2.5rem; }
-            .sns-links { justify-content: center; }
-            .profile-image-side { width: 100%; height: 45vh; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>39rage</title>
+  <link rel="icon" href="https://64.media.tumblr.com/3798e5568544434743b7bc635c4b539a/tumblr_pd6q45nJAl1xci1k0o1_1280.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+  <!-- 共通固定ヘッダー（すりガラス風） -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="header-logo" data-page="home" aria-label="39rage Home">39rage</button>
 
-    <header>
-        <a href="index.html" class="header-logo">39rage</a>
-        <button class="menu-toggle" id="menuToggle">
-            <span></span><span></span><span></span>
-        </button>
-        <nav class="nav-links" id="navLinks">
-            <a href="about.html" class="nav-btn">ABOUT</a>
-            <a href="works.html" class="nav-btn">WORKS</a>
-            <a href="request.html" class="nav-btn">REQUEST</a>
-        </nav>
-    </header>
+      <nav class="nav-desktop" aria-label="Main Navigation">
+        <button class="nav-btn" data-page="about">ABOUT</button>
+        <button class="nav-btn" data-page="works">WORKS</button>
+        <button class="nav-btn" data-page="request">REQUEST</button>
+      </nav>
 
-    <main class="main-layout">
+      <button class="menu-toggle" id="menu-toggle" aria-label="メニューを開く" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- スマホ用全画面ドロワーメニュー -->
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <nav class="mobile-nav">
+      <button class="mobile-nav-btn" data-page="home">HOME</button>
+      <button class="mobile-nav-btn" data-page="about">ABOUT</button>
+      <button class="mobile-nav-btn" data-page="works">WORKS</button>
+      <button class="mobile-nav-btn" data-page="request">REQUEST</button>
+    </nav>
+    <div class="mobile-menu-sns">
+      <a href="https://x.com/39rage" class="sns-pill" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+      <a href="https://www.instagram.com/39rage" class="sns-pill" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+  </div>
+
+  <!-- メインコンテンツ（SPA方式で切り替え） -->
+  <main id="app-main">
+    <!-- ==================== HOME ==================== -->
+    <section id="page-home" class="page-view active">
+      <div class="home-layout">
         <div class="profile-text-side">
-            <h1>さくらげ</h1>
-            <p class="description">MIX / 動画編集 / デザイン / HP制作とか勉強中</p>
-            <div class="sns-links">
-                <a href="https://x.com/39rage" class="sns-link" target="_blank" rel="noopener noreferrer">ⓧ</a>
-                <a href="https://www.instagram.com/39rage" class="sns-link" target="_blank" rel="noopener noreferrer">ⓘ</a>
-            </div>
+          <span class="home-eyebrow">MIX / VIDEO / DESIGN / WEB</span>
+          <h1>さくらげ</h1>
+          <p class="description">MIX / 動画編集 / デザイン / HP制作とか勉強中</p>
+          <div class="sns-links">
+            <a href="https://x.com/39rage" class="sns-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 7.719L22.875 21H16.22l-5.216-6.817L4.99 21H1.68l7.73-8.235L1.25 2.25h6.822l4.713 6.231l5.459-6.231zm-1.161 16.77h1.833L7.084 4.126H5.117L17.083 19.02z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/39rage" class="sns-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm8.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+            </a>
+          </div>
         </div>
         <div class="profile-image-side">
-            <img src="https://64.media.tumblr.com/3798e5568544434743b7bc635c4b539a/tumblr_pd6q45nJAl1xci1k0o1_1280.png" alt="さくらげ" class="profile-img">
+          <img src="https://64.media.tumblr.com/3798e5568544434743b7bc635c4b539a/tumblr_pd6q45nJAl1xci1k0o1_1280.png" alt="さくらげ" class="profile-img" />
         </div>
-    </main>
+      </div>
+    </section>
 
-    <footer>
-        © 39rage. Powered by GitHub Pages.
-    </footer>
+    <!-- ==================== ABOUT ==================== -->
+    <section id="page-about" class="page-view">
+      <div class="container">
+        <div class="page-header">
+          <span class="page-eyebrow">PROFILE &amp; LICENSE</span>
+          <h1>ABOUT</h1>
+        </div>
+        <div class="content-card" id="about-content"></div>
+        <div class="back-btn-wrap">
+          <button class="pill-btn outline" data-page="home"><span>← TOPに戻る</span></button>
+        </div>
+      </div>
+    </section>
 
-    <script>
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
-        menuToggle.addEventListener('click', () => { navLinks.classList.toggle('active'); });
-    </script>
+    <!-- ==================== WORKS ==================== -->
+    <section id="page-works" class="page-view">
+      <div class="container">
+        <div class="page-header">
+          <span class="page-eyebrow">ARCHIVE</span>
+          <h1>WORKS</h1>
+        </div>
+        <div class="content-card" id="works-content"></div>
+        <div class="back-btn-wrap">
+          <button class="pill-btn outline" data-page="home"><span>← TOPに戻る</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REQUEST ==================== -->
+    <section id="page-request" class="page-view">
+      <div class="container">
+        <div class="page-header">
+          <span class="page-eyebrow">MENU &amp; COMMISSION</span>
+          <h1>REQUEST</h1>
+        </div>
+        <div class="content-card" id="request-content"></div>
+        <div class="back-btn-wrap">
+          <button class="pill-btn outline" data-page="home"><span>← TOPに戻る</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 39rage. Powered by GitHub Pages.
+  </footer>
+
+  <!-- 参考動画モーダル（REQUEST動画用） -->
+  <div id="video-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button id="modal-close" class="modal-close-btn" aria-label="閉じる">&times;</button>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
