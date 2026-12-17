@@ -249,30 +249,30 @@ a {
 }
 
 /* ==========================================================================
-   統一ボタンシステム（SNSボタン・TOPボタン・リンクボタンすべて共通！）
+   統一ボタンシステム（TOPに戻るボタン基準：白×繊細な枠 → ホバーで淡い水色）
    ========================================================================== */
 .sns-icon-btn,
 .sns-pill,
 .pill-btn {
   background: #ffffff;
   color: var(--text-main) !important;
-  border: 1.5px solid rgba(56, 189, 248, 0.38);
+  border: 1.5px solid rgba(15, 23, 42, 0.16);
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
   transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .sns-icon-btn:hover,
 .sns-pill:hover,
 .pill-btn:hover {
-  background-color: var(--accent-blue);
-  border-color: var(--accent-blue);
-  color: #ffffff !important;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
+  background-color: var(--bg-sky-light);
+  border-color: var(--accent-sky);
+  color: var(--text-main) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.2);
 }
 
 .sns-icon-btn {
